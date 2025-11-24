@@ -1,5 +1,6 @@
-import csv
+import pandas as pd
 import os
+import csv  # ← ADD THIS LINE!
 
 print("🏎️ TOYOTA GR CUP RACING ANALYZER")
 print("Built entirely on Android - Hack the Track Hackathon")
@@ -10,11 +11,11 @@ class RacingAnalyzer:
         self.sections_data = []
         self.best_laps_data = []
         self.weather_data = []
-        
+
     def load_data(self):
         """Load and parse all racing data"""
         print("\n📥 LOADING RACE DATA...")
-        
+
         # Load section analysis data
         with open('23_AnalysisEnduranceWithSections_Race 1_Anonymized.CSV', 'r') as file:
             reader = csv.reader(file, delimiter=';')
@@ -35,14 +36,14 @@ class RacingAnalyzer:
                         'im3a_time': row[36] if len(row) > 36 else '0',
                         'fl_time': row[38] if len(row) > 38 else '0'
                     })
-        
+
         print(f"✅ Loaded {len(self.sections_data)} lap records")
-    
+
     def analyze_sections(self):
         """Analyze performance across track sections"""
         print("\n🔄 TRACK SECTION PERFORMANCE ANALYSIS")
         print("-" * 45)
-        
+
         sections = {
             'IM1a': 'im1a_time',
             'IM1': 'im1_time', 
@@ -51,7 +52,7 @@ class RacingAnalyzer:
             'IM3a': 'im3a_time',
             'FL': 'fl_time'
         }
-        
+
         for section_name, section_key in sections.items():
             times = []
             for lap in self.sections_data:
@@ -70,25 +71,25 @@ class RacingAnalyzer:
                         times.append(seconds)
                     except:
                         pass
-            
+
             if times:
                 avg_time = sum(times) / len(times)
                 best_time = min(times)
                 print(f"📍 {section_name}:")
                 print(f"   Best: {best_time:.2f}s | Avg: {avg_time:.2f}s | Samples: {len(times)}")
-    
+
     def analyze_driver_performance(self):
         """Analyze driver consistency and performance"""
         print("\n👤 DRIVER PERFORMANCE ANALYSIS")
         print("-" * 35)
-        
+
         # Group laps by driver
         driver_laps = {}
         for lap in self.sections_data:
             driver = lap['driver']
             if driver not in driver_laps:
                 driver_laps[driver] = []
-            
+
             try:
                 lap_time_str = lap['lap_time']
                 if ':' in lap_time_str:
@@ -102,28 +103,28 @@ class RacingAnalyzer:
                 driver_laps[driver].append(seconds)
             except:
                 pass
-        
+
         # Analyze each driver
         for driver, times in list(driver_laps.items())[:5]:  # Show top 5 drivers
             if times:
                 best_lap = min(times)
                 avg_lap = sum(times) / len(times)
                 consistency = max(times) - min(times)
-                
+
                 print(f"🚗 Driver {driver}:")
                 print(f"   Best: {best_lap:.2f}s | Avg: {avg_lap:.2f}s")
                 print(f"   Laps: {len(times)} | Consistency: ±{consistency:.2f}s")
                 print()
-    
+
     def find_improvement_opportunities(self):
         """Find where drivers can improve"""
         print("\n💡 PERFORMANCE IMPROVEMENT OPPORTUNITIES")
         print("-" * 45)
-        
+
         # Analyze section time variations
         sections = ['im1a_time', 'im1_time', 'im2a_time', 'im2_time', 'im3a_time', 'fl_time']
         section_names = ['IM1a', 'IM1', 'IM2a', 'IM2', 'IM3a', 'FL']
-        
+
         for i, section_key in enumerate(sections):
             times = []
             for lap in self.sections_data:
@@ -141,21 +142,21 @@ class RacingAnalyzer:
                         times.append(seconds)
                     except:
                         pass
-            
+
             if times and len(times) > 10:
                 avg_time = sum(times) / len(times)
                 std_dev = (sum((t - avg_time) ** 2 for t in times) / len(times)) ** 0.5
                 improvement_potential = std_dev * 0.5  # 50% of variation is improvable
-                
+
                 print(f"📈 {section_names[i]}:")
                 print(f"   Avg: {avg_time:.2f}s | Variation: ±{std_dev:.2f}s")
                 print(f"   Potential Gain: {improvement_potential:.2f}s per lap")
-    
+
     def generate_insights(self):
         """Generate actionable insights for drivers"""
         print("\n🎯 ACTIONABLE INSIGHTS FOR DRIVERS")
         print("-" * 40)
-        
+
         insights = [
             "• Focus on consistent braking points in IM1a-IM1 complex",
             "• Optimize corner exit speed in IM2a for better IM2 straight performance", 
@@ -163,10 +164,10 @@ class RacingAnalyzer:
             "• Analyze sector times to identify specific corner improvements",
             "• Compare best vs average laps to find consistency opportunities"
         ]
-        
+
         for insight in insights:
             print(insight)
-        
+
         print(f"\n📊 DATA SUMMARY:")
         print(f"   Total Laps Analyzed: {len(self.sections_data)}")
         print(f"   Track Sections: 6 (IM1a, IM1, IM2a, IM2, IM3a, FL)")
@@ -180,6 +181,6 @@ if __name__ == "__main__":
     analyzer.analyze_driver_performance() 
     analyzer.find_improvement_opportunities()
     analyzer.generate_insights()
-    
+
     print("\n🏁 ANALYSIS COMPLETE!")
     print("Ready for hackathon submission! 🏆")
