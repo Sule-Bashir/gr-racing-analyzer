@@ -26,6 +26,9 @@ A professional racing analysis tool built on mobile devices that provides sectio
 ## 🏆 Hackathon Category
 **Driver Training & Insights** - Provides direct performance improvement guidance for drivers
 
-## 🚀 Getting Started
+## 🚀 Getting Started with Replit 
+https://replit.com/@sulebashir001/gr-racing-analyzer
+Click run, check the console for results 
+Getting Started with Termux below 
 ```bash
 python gr_racing_analyzer.py
